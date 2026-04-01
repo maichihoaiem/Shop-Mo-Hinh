@@ -1,0 +1,146 @@
+.footer {
+    background: #111;
+    color: #fff;
+    padding-top: 80px;
+}
+
+.footer-top {
+    padding-bottom: 60px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 60px;
+}
+
+.footer-brand .logo h1 {
+    font-size: 2.2rem;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.footer-brand .logo p {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 4px;
+}
+
+.brand-desc {
+    margin: 30px 0;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-links a {
+    color: #fff;
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    color: var(--primary);
+}
+
+.footer-links h3, .footer-contact h3 {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.footer-links ul li {
+    margin-bottom: 15px;
+}
+
+.footer-links ul li a {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+}
+
+.footer-links ul li a:hover {
+    color: var(--primary);
+    padding-left: 5px;
+}
+
+.contact-info li {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+}
+
+.contact-info li svg {
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.footer-instagram {
+    padding: 60px 0;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    background: #151515;
+}
+
+.footer-instagram h3 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.8);
+}
+
+.insta-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+}
+
+.insta-item {
+    position: relative;
+    padding-top: 100%;
+    overflow: hidden;
+}
+
+.insta-item img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.5);
+    transition: var(--transition);
+}
+
+.insta-item:hover img {
+    filter: grayscale(0);
+    transform: scale(1.1);
+}
+
+.footer-bottom {
+    padding: 30px 0;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    text-align: center;
+    background: #000;
+}
+
+.footer-bottom p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+}
+
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .insta-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
