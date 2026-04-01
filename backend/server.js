@@ -191,7 +191,7 @@ app.post('/api/products', verifyToken, isAdmin, upload.array('images', 10), asyn
 app.get('/api/products', async (req, res) => {
     try {
         const pool = await poolPromise;
-        const result = await pool.request().query('SELECT * FROM Products');
+        const result = await pool.request().query('SELECT * FROM Products ORDER BY id ASC');
         res.json(result.recordset);
     } catch (err) {
         console.error('Error fetching products:', err);

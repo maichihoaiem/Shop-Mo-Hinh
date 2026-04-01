@@ -138,9 +138,90 @@
 
 @media (max-width: 992px) {
     .footer-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, 1fr);
     }
     .insta-grid {
         grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .footer {
+        padding-top: 40px;
+    }
+
+    .footer-top {
+        padding-bottom: 30px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr); /* Chia 2 cột */
+        gap: 30px 20px;
+        text-align: left; /* Mặc định căn trái cho các cột */
+    }
+    
+    .footer-brand {
+        grid-column: span 2; /* Chiếm hết chiều ngang */
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    
+    .footer-brand .logo h1 {
+        font-size: 1.8rem;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+
+    .brand-desc {
+        margin: 15px auto;
+        font-size: 0.8rem;
+        max-width: 90%
+    }
+
+    .footer-links h3 {
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+        color: var(--primary);
+    }
+
+    .footer-links ul li a {
+        font-size: 0.85rem;
+    }
+
+    .footer-contact {
+        grid-column: span 2;
+        text-align: center;
+        border-top: none;
+        padding-top: 0;
+        margin-top: -10px;
+    }
+
+    .footer-contact h3 {
+        display: none;
+    }
+    
+    .contact-info {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 15px;
+        padding: 0 5px;
+    }
+
+    .contact-info li {
+        font-size: 0.6rem;
+        gap: 5px;
+        white-space: nowrap;
+    }
+
+    .footer-instagram {
+        display: none; /* Tháo bỏ phần ảnh instagram để thu gọn */
+    }
+
+    .footer-bottom {
+        display: none; /* Bỏ phần cuối cùng dưới đi theo yêu cầu */
     }
 }

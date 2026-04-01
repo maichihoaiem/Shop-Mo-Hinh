@@ -310,7 +310,7 @@
 @media (max-width: 1024px) {
     .checkout-grid {
         grid-template-columns: 1fr;
-        gap: 50px;
+        gap: 40px;
     }
     
     .checkout-summary-container {
@@ -319,10 +319,74 @@
 }
 
 @media (max-width: 768px) {
+    .checkout-page {
+        padding: 100px 0 60px;
+    }
+
+    .checkout-main h2 {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+
+    .checkout-item {
+        gap: 15px;
+        padding: 15px 0;
+    }
+
+    .item-img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .item-info h4 {
+        font-size: 0.95rem;
+    }
+
+    .item-controls {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .summary-card {
+        padding: 25px;
+    }
+
+    .summary-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+    }
+
     .form-grid {
         grid-template-columns: 1fr;
     }
+
     .form-group.full {
         grid-column: span 1;
+    }
+
+    .payment-option {
+        padding: 15px;
+    }
+
+    .success-card {
+        padding: 40px 20px;
+    }
+
+    .success-card h1 {
+        font-size: 2rem;
+    }
+
+    .success-icon {
+        font-size: 4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .action-buttons-final {
+        flex-direction: column;
+    }
+
+    .item-price {
+        font-size: 1rem;
     }
 }

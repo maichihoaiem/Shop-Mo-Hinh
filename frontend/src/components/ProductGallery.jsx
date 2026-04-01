@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { FiArrowRight } from 'react-icons/fi';
 import './ProductGallery.css';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
@@ -12,7 +13,7 @@ const ProductGallery = () => {
         fetch(`${API_BASE_URL}/products`)
             .then(res => res.json())
             .then(data => {
-                setProducts(data);
+                setProducts(data.slice(0, 6));
                 setLoading(false);
             })
             .catch(err => {
@@ -32,7 +33,7 @@ const ProductGallery = () => {
                     <div className="divider mx-auto"></div>
                 </div>
                 
-                <div className="products-grid">
+                <div className="home-products-slider">
                     {products.map(product => (
                         <div key={product.id} className="product-card fade-in">
                             <div className="product-img-wrapper">
@@ -53,7 +54,13 @@ const ProductGallery = () => {
                                 </p>
                             </div>
                         </div>
-                    ))}
+                    ))}                </div>
+
+                <div className="view-all-wrapper fade-in">
+                    <Link to="/products" className="btn-view-all">
+                        <span>XEM TẤT CẢ SẢN PHẨM</span>
+                        <FiArrowRight />
+                    </Link>
                 </div>
             </div>
         </section>

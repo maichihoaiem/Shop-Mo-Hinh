@@ -1,10 +1,10 @@
 .about-page {
-    padding-top: 100px; /* Offset for navbar */
+    padding-top: 80px; /* Offset for navbar */
     min-height: 100vh;
 }
 
 .about-hero {
-    padding: 100px 0;
+    padding: 60px 0;
     text-align: center;
     background-color: var(--secondary);
     border-bottom: 1px solid rgba(212, 175, 55, 0.2);
@@ -128,7 +128,7 @@
 @media (max-width: 1024px) {
     .about-grid {
         grid-template-columns: 1fr;
-        gap: 50px;
+        gap: 30px;
     }
     
     .about-image {
@@ -138,16 +138,50 @@
     .about-text {
         order: 2;
     }
+
+    .about-text h2 {
+        font-size: 2rem;
+    }
 }
 
 @media (max-width: 768px) {
+    .about-page {
+        padding-top: 80px;
+    }
+
+    .about-hero {
+        padding: 40px 0;
+    }
+
     .about-hero h1 {
-        font-size: 2.5rem;
+        font-size: 2rem;
+    }
+
+    .about-hero .subtitle {
+        font-size: 0.8rem;
+        letter-spacing: 3px;
     }
     
     .stats-grid {
         flex-direction: column;
-        gap: 40px;
+        gap: 30px;
+    }
+
+    .craft-features {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .craft-item {
+        padding: 30px;
+    }
+
+    .stat-number {
+        font-size: 2.2rem;
+    }
+
+    .map-container {
+        height: 300px;
     }
 }
 

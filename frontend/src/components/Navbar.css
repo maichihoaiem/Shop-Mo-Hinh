@@ -412,3 +412,99 @@
 .popular-tags a:hover {
     text-decoration: underline;
 }
+
+/* --- MOBILE RESPONSIVE --- */
+
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text);
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.navbar.transparent .mobile-menu-btn {
+    color: #fff;
+}
+
+@media (max-width: 991px) {
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: #fff;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 100px 30px;
+        gap: 1.5rem;
+        transition: var(--transition);
+        box-shadow: 20px 0 50px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        overflow-y: auto;
+    }
+
+    .nav-links.active {
+        left: 0;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links li a {
+        font-size: 1rem;
+        display: block;
+        width: 100%;
+        padding: 5px 0;
+    }
+
+    .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        width: 100%;
+        box-shadow: none;
+        padding: 5px 0 5px 20px;
+        border-top: none;
+        background: transparent !important;
+        display: block; /* Always visible in mobile menu or could be toggled */
+    }
+
+    .dropdown-menu li a {
+        padding: 10px 0;
+        font-size: 0.85rem !important;
+    }
+
+    .nav-actions {
+        gap: 0.8rem;
+    }
+
+    .user-btn span {
+        display: none; /* Hide name on mobile to save space */
+    }
+
+    .nav-divider {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo h1 {
+        font-size: 1.2rem;
+    }
+    
+    .logo p {
+        font-size: 0.55rem;
+        letter-spacing: 2px;
+    }
+}

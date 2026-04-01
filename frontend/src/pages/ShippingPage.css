@@ -143,8 +143,54 @@
 }
 
 @media (max-width: 768px) {
+    .shipping-page {
+        padding-top: 80px;
+    }
+
+    .shipping-hero {
+        padding: 40px 0;
+    }
+
     .shipping-hero h1 {
-        font-size: 2.5rem;
+        font-size: 2rem;
+    }
+
+    .shipping-hero .subtitle {
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+    }
+
+    .info-grid {
+        gap: 20px;
+    }
+
+    .info-card {
+        padding: 30px 20px;
+    }
+
+    .info-icon {
+        font-size: 2.2rem;
+        margin-bottom: 15px;
+    }
+
+    .info-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+
+    .fees-section {
+        padding: 40px 0;
+        margin-top: 40px;
+    }
+
+    .fees-section h2 {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+
+    .fees-table th, .fees-table td {
+        padding: 15px;
+        font-size: 0.8rem;
     }
     
     .fees-table-container {
@@ -152,6 +198,10 @@
     }
     
     .fees-table {
-        min-width: 600px;
+        min-width: 500px;
+    }
+
+    .shipping-notes {
+        padding: 25px;
     }
 }

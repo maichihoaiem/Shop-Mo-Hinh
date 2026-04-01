@@ -163,3 +163,64 @@
     background-color: #fff;
     color: var(--text);
 }
+
+@media (max-width: 991px) {
+    .hero {
+        height: 40vh;
+        padding-top: 3rem;
+    }
+
+    .hero-content h1 {
+        font-size: 2.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-content p {
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h2 {
+        font-size: 0.8rem;
+        letter-spacing: 8px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-btns {
+        flex-direction: row;
+        gap: 8px;
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto;
+    }
+
+    .btn-hero-primary, .btn-hero-outline {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 5px;
+        font-size: 0.55rem; /* Small enough for long text */
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        height: 38vh;
+        min-height: 280px;
+    }
+    
+    .hero-content h1 {
+        font-size: 2rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .hero-content p {
+        margin-bottom: 1.2rem;
+    }
+}

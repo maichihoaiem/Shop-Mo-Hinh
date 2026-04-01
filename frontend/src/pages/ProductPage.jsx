@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { FiFilter, FiChevronRight, FiSearch, FiChevronDown } from 'react-icons/fi';
+import { FiFilter, FiChevronRight, FiSearch, FiChevronDown, FiX } from 'react-icons/fi';
 import './ProductPage.css';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
@@ -14,7 +14,8 @@ const ProductPage = () => {
     const [sortBy, setSortBy] = useState('newest');
     const [isSortOpen, setIsSortOpen] = useState(false);
     const [priceRange, setPriceRange] = useState('all');
-    const [openSections, setOpenSections] = useState(['category', 'price']); // Default open
+    const [openSections, setOpenSections] = useState(['category', 'price']); 
+    const [isFilterOpen, setIsFilterOpen] = useState(false);
 
     const toggleSection = (section) => {
         setOpenSections(prev => 
@@ -129,8 +130,24 @@ const ProductPage = () => {
             </header>
 
             <div className="container content-wrapper">
+                {/* Mobile Filter Button */}
+                <div className="mobile-filter-header">
+                    <button className="btn-mobile-filter" onClick={() => setIsFilterOpen(true)}>
+                        <FiFilter /> BỘ LỌC
+                    </button>
+                </div>
+
+                {/* Sidebar Overlay (Mobile) */}
+                {isFilterOpen && <div className="sidebar-overlay" onClick={() => setIsFilterOpen(false)}></div>}
+
                 {/* Sidebar */}
-                <aside className="sidebar">
+                <aside className={`sidebar ${isFilterOpen ? 'active' : ''}`}>
+                    <div className="sidebar-mobile-header">
+                        <h3>BỘ LỌC</h3>
+                        <button className="btn-close-sidebar" onClick={() => setIsFilterOpen(false)}>
+                            <FiX />
+                        </button>
+                    </div>
                     <div className="sidebar-section">
                         <div className="sidebar-search">
                             <FiSearch />

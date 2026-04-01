@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { FiShoppingCart, FiSearch, FiUser, FiChevronDown, FiLogOut } from 'react-icons/fi';
+import { FiShoppingCart, FiSearch, FiUser, FiChevronDown, FiLogOut, FiMenu, FiX } from 'react-icons/fi';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import './Navbar.css';
@@ -13,6 +13,7 @@ const Navbar = () => {
     const [lastScrollY, setLastScrollY] = useState(0);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -40,26 +41,29 @@ const Navbar = () => {
     }, [lastScrollY]);
 
     return (
-        <nav className={`navbar ${isScrolled || !isHomePage ? 'scrolled' : 'transparent'} ${isHidden ? 'hidden' : ''}`}>
+        <nav className={`navbar ${isScrolled || !isHomePage ? 'scrolled' : 'transparent'} ${isHidden ? 'hidden' : ''} ${isMenuOpen ? 'menu-open' : ''}`}>
             <div className="container nav-content">
+                <button className="mobile-menu-btn" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+                    {isMenuOpen ? <FiX /> : <FiMenu />}
+                </button>
                 <Link to="/" className="logo">
                     <h1>Lọ Len Gift<span>.</span></h1>
                     <p>Cửa Hàng Mô Hình Cưới Mini</p>
                 </Link>
-                <ul className="nav-links">
-                    <li><Link to="/">Trang Chủ</Link></li>
+                <ul className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
+                    <li><Link to="/" onClick={() => setIsMenuOpen(false)}>Trang Chủ</Link></li>
                     <li className="dropdown">
-                        <Link to="/products" className="dropdown-toggle">
+                        <Link to="/products" className="dropdown-toggle" onClick={() => setIsMenuOpen(false)}>
                             Sản Phẩm <FiChevronDown />
                         </Link>
                         <ul className="dropdown-menu">
-                            <li><Link to="/products?category=Váy cô dâu">Váy Cô Dâu</Link></li>
-                            <li><Link to="/products?category=Vest chú rể">Vest Chú Rể</Link></li>
-                            <li><Link to="/products?category=Cặp đôi">Cặp Đôi</Link></li>
+                            <li><Link to="/products?category=Váy cô dâu" onClick={() => setIsMenuOpen(false)}>Váy Cô Dâu</Link></li>
+                            <li><Link to="/products?category=Vest chú rể" onClick={() => setIsMenuOpen(false)}>Vest Chú Rể</Link></li>
+                            <li><Link to="/products?category=Cặp đôi" onClick={() => setIsMenuOpen(false)}>Cặp Đôi</Link></li>
                         </ul>
                     </li>
-                    <li><Link to="/about">Về Chúng Tôi</Link></li>
-                    <li><Link to="/contact">Liên Hệ</Link></li>
+                    <li><Link to="/about" onClick={() => setIsMenuOpen(false)}>Về Chúng Tôi</Link></li>
+                    <li><Link to="/contact" onClick={() => setIsMenuOpen(false)}>Liên Hệ</Link></li>
                 </ul>
                 <div className="nav-actions">
                     <button className="icon-btn search-trigger" onClick={() => setIsSearchOpen(true)} aria-label="Tìm kiếm" title="Tìm kiếm"><FiSearch /></button>

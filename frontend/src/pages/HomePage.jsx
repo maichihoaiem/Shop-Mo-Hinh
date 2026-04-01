@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
 import ProductGallery from '../components/ProductGallery';
-import { FiAward, FiTruck, FiGift, FiChevronRight } from 'react-icons/fi';
+import { FiAward, FiTruck, FiGift, FiChevronRight, FiArrowRight } from 'react-icons/fi';
 import './HomePage.css';
 
 const HomePage = () => {
@@ -66,6 +66,13 @@ const HomePage = () => {
                             </div>
                         </div>
                     </div>
+
+                    <div className="view-all-wrapper reveal">
+                        <Link to="/products" className="btn-view-all">
+                            <span>XEM TẤT CẢ DANH MỤC</span>
+                            <FiArrowRight />
+                        </Link>
+                    </div>
                 </div>
             </section>
 
@@ -124,6 +131,13 @@ const HomePage = () => {
                                 <Link to="#" className="btn-read-more">Đọc tiếp <FiChevronRight /></Link>
                             </div>
                         </div>
+                    </div>
+
+                    <div className="view-all-wrapper reveal">
+                        <Link to="#" className="btn-view-all">
+                            <span>XEM TẤT CẢ BLOG</span>
+                            <FiArrowRight />
+                        </Link>
                     </div>
                 </div>
             </section>

@@ -1,5 +1,5 @@
 .product-detail-page {
-    padding: 180px 0 100px;
+    padding: 90px 0 100px;
 }
 
 .loading-container, .error-container {
@@ -400,18 +400,109 @@
 }
 
 @media (max-width: 768px) {
+    .product-detail-page {
+        padding: 90px 0 120px; /* Reduced top padding */
+    }
+
+    .product-title {
+        font-size: 1.8rem;
+    }
+
+    .product-info-view {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-header { order: 1; }
+    .purchase-controls { order: 2; }
+    .product-short-desc { order: 3; }
+    .product-extra-actions { order: 4; }
+    .product-tabs { order: 5; }
+
+    .product-price-detail {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+
+    .main-image-container {
+        height: 380px;
+        border-radius: 12px;
+    }
+
+    .thumb {
+        width: 60px;
+        height: 60px;
+    }
+
     .purchase-controls {
-        flex-direction: column;
-        gap: 20px;
+        position: static;
+        background: transparent;
+        padding: 0;
+        margin-bottom: 40px;
+        flex-direction: row;
+        gap: 15px;
+        box-shadow: none;
+        z-index: 1;
+        border-top: none;
     }
+
     .quantity-box {
-        width: 100%;
+        width: 100px;
+        height: 48px;
     }
+
     .action-buttons {
-        flex-direction: column;
+        flex-direction: row !important;
+        gap: 10px;
     }
+
+    .btn-add-cart, .btn-buy-now {
+        height: 48px;
+        padding: 0 10px;
+        font-size: 0.6rem;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+    }
+
+    .btn-add-cart {
+        width: auto;
+        min-width: 0;
+        gap: 5px;
+    }
+
+    .btn-add-cart svg {
+        font-size: 0.9rem;
+    }
+
+    .btn-buy-now {
+        flex: 1.2; /* Slightly wider for Buy Now text */
+    }
+
     .related-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .related-img {
+        height: 200px;
+    }
+
+    .section-title h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-title {
+        font-size: 1.5rem;
+    }
+    
+    .main-image-container {
+        height: 300px;
+    }
+
+    .related-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
