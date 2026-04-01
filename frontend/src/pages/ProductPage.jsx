@@ -3,7 +3,7 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { FiFilter, FiChevronRight, FiSearch, FiChevronDown } from 'react-icons/fi';
 import './ProductPage.css';
 
-const API_BASE_URL = 'http://localhost:5000';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const ProductPage = () => {
     const [products, setProducts] = useState([]);
@@ -52,7 +52,7 @@ const ProductPage = () => {
 
     const fetchProducts = async () => {
         try {
-            const response = await fetch('http://localhost:5000/api/products');
+            const response = await fetch(`${API_BASE_URL}/products`);
             const data = await response.json();
             setProducts(data);
             setLoading(false);
@@ -238,7 +238,7 @@ const ProductPage = () => {
                                 <div key={product.id} className="product-card">
                                     <div className="product-img-wrapper">
                                         <img 
-                                            src={product.image && product.image.startsWith('/uploads') ? `${API_BASE_URL}${product.image}` : (product.image || '')} 
+                                            src={product.image && product.image.startsWith('/uploads') ? `${API_BASE_URL.replace('/api', '')}${product.image}` : (product.image || '')} 
                                             alt={product.name} 
                                         />
                                         <div className="product-badge">{product.category}</div>

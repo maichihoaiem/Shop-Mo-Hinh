@@ -2,14 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import './ProductGallery.css';
 
-const API_BASE_URL = 'http://localhost:5000';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const ProductGallery = () => {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        fetch('http://localhost:5000/api/products')
+        fetch(`${API_BASE_URL}/products`)
             .then(res => res.json())
             .then(data => {
                 setProducts(data);
@@ -37,7 +37,7 @@ const ProductGallery = () => {
                         <div key={product.id} className="product-card fade-in">
                             <div className="product-img-wrapper">
                                 <img 
-                                    src={product.image && product.image.startsWith('/uploads') ? `${API_BASE_URL}${product.image}` : (product.image || '')} 
+                                    src={product.image && product.image.startsWith('/uploads') ? `${API_BASE_URL.replace('/api', '')}${product.image}` : (product.image || '')} 
                                     alt={product.name} 
                                     className="product-img" 
                                 />

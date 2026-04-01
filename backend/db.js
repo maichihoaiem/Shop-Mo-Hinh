@@ -1,8 +1,8 @@
 const sql = require('mssql');
 require('dotenv').config();
 
-let config;
-let useStandardMssql = false;
+// Kiểm tra xem có đang chạy trên môi trường Render không
+const isRender = process.env.RENDER === 'true' || process.env.NODE_ENV === 'production';
 
 if (process.env.DB_USER && process.env.DB_PASSWORD) {
     // Cấu hình dạng biến lẻ cho Somee/Production
@@ -30,14 +30,19 @@ if (process.env.DB_USER && process.env.DB_PASSWORD) {
     };
     useStandardMssql = true;
     console.log('Using Connection String (SQL Server Authentication)');
+} else if (isRender) {
+    // Nếu ở trên Render mà không có các biến trên thì báo lỗi rõ ràng
+    console.error('CRITICAL ERROR: Thiếu cấu hình Database trên Render!');
+    console.error('Bạn cần thêm DB_USER và DB_PASSWORD vào mục Environment Variables trên Render Dashboard.');
+    process.exit(1);
 } else {
     // Cấu hình mặc định Local (Windows Authentication)
     let sqlLocal;
     try {
         sqlLocal = require('mssql/msnodesqlv8');
     } catch (e) {
-        console.error('Lỗi: Không tìm thấy module msnodesqlv8 (Cần cho Local Windows Auth).');
-        console.error('Nếu bạn đang ở trên Linux/Render, mã nguồn vẫn sẽ chạy nếu có DB_CONNECTION_STRING hoặc User/Pass.');
+        // Chỉ hiện lỗi này nếu không phải Render
+        console.error('Lỗi: Không tìm thấy driver Local (msnodesqlv8).');
     }
 
     if (sqlLocal) {
@@ -49,8 +54,8 @@ if (process.env.DB_USER && process.env.DB_PASSWORD) {
         };
         console.log('Using Windows Authentication (Local)');
     } else {
-        // Fallback or error
-        console.error('Cảnh báo: Không thể khởi tạo kết nối Local (Thiếu driver).');
+        console.error('Không thể khởi tạo kết nối Database. Vui lòng kiểm tra lại cấu hình.');
+        process.exit(1);
     }
 }
 
@@ -62,7 +67,7 @@ const getPoolPromise = () => {
         try {
             poolCreator = require('mssql/msnodesqlv8');
         } catch (e) {
-            throw new Error('Không thể khởi tạo SQL Pool: Thiếu driver phù hợp.');
+            throw new Error('Không thể khởi động driver Database trên môi trường này.');
         }
     }
     return new poolCreator.ConnectionPool(config)
@@ -73,7 +78,7 @@ const getPoolPromise = () => {
         })
         .catch(err => {
             console.error('Database Connection Failed! ', err);
-            process.exit(1);
+            // Không thoát (exit) ở đây để Render có thể giữ container sống nếu cần debug
         });
 };
 

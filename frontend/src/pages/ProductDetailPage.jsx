@@ -4,7 +4,7 @@ import { FiChevronLeft, FiMinus, FiPlus, FiShoppingBag, FiHeart, FiShare2, FiChe
 import { useCart } from '../context/CartContext';
 import './ProductDetailPage.css';
 
-const API_BASE_URL = 'http://localhost:5000';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const ProductDetailPage = () => {
     const { id } = useParams();
@@ -27,7 +27,7 @@ const ProductDetailPage = () => {
         setLoading(true);
         try {
             // Fetch main product
-            const response = await fetch(`http://localhost:5000/api/products/${id}`);
+            const response = await fetch(`${API_BASE_URL}/products/${id}`);
             const data = await response.json();
             
             // Parse JSON fields
@@ -53,7 +53,7 @@ const ProductDetailPage = () => {
             setActiveImage(data.image);
 
             // Fetch related products (same category)
-            const allRes = await fetch('http://localhost:5000/api/products');
+            const allRes = await fetch(`${API_BASE_URL}/products`);
             const allData = await allRes.json();
             const related = allData
                 .filter(p => p.category === data.category && p.id !== data.id)
@@ -85,7 +85,8 @@ const ProductDetailPage = () => {
 
     const getImageUrl = (url) => {
         if (!url) return '';
-        return url.startsWith('/uploads') ? `${API_BASE_URL}${url}` : url;
+        const base = API_BASE_URL.replace('/api', '');
+        return url.startsWith('/uploads') ? `${base}${url}` : url;
     };
 
     if (loading) return <div className="loading-container">Đang tải tuyệt tác...</div>;
